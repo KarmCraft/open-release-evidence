@@ -1,0 +1,42 @@
+{
+  "status": "synthetic scenario descriptions; unsigned, not a completed interoperability run",
+  "approvalRequired": true,
+  "tests": [
+    {
+      "id": "valid-a",
+      "candidate": "A",
+      "evidenceSubject": "A",
+      "testIssuer": "trusted",
+      "approval": true,
+      "expected": "ok",
+      "dispatches": 1
+    },
+    {
+      "id": "swapped-artifact",
+      "candidate": "B",
+      "evidenceSubject": "A",
+      "testIssuer": "trusted",
+      "approval": true,
+      "expected": "artifact-mismatch",
+      "dispatches": 0
+    },
+    {
+      "id": "missing-required-approval",
+      "candidate": "B",
+      "evidenceSubject": "B",
+      "testIssuer": "trusted",
+      "approval": false,
+      "expected": "missing-approval",
+      "dispatches": 0
+    },
+    {
+      "id": "wrong-tester",
+      "candidate": "A",
+      "evidenceSubject": "A",
+      "testIssuer": "untrusted",
+      "approval": true,
+      "expected": "untrusted-test-issuer",
+      "dispatches": 0
+    }
+  ]
+}
